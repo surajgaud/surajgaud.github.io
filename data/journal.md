@@ -1,25 +1,31 @@
+# December 2026
+
+## Writing
+
+- [MCP, beyond the browser.](essays/blender_freecad_mcp.html) | Blog | I built local connectors for Blender and FreeCAD. Then I spent a surprising amount of time on the lock slider of a Nokia C7.
+
 # November 2026
 
 ## Writing
 
-- [Accelerating UI/UX development with Playwright and Chrome MCP](essays/accelerating_ui_ux_with_playwright_and_chrome_mcp.html) | Blog | Two MCP servers, two jobs: Chrome DevTools for the live debugging loop, Playwright for the spec in CI — default config, shared browser attach, and what to commit.
+- [What I keep after a browser debugging session](essays/accelerating_ui_ux_with_playwright_and_chrome_mcp.html) | Blog | A gray Save button, two MCP servers and the one assertion I want in git.
 
 # August 2026
 
 ## Writing
 
-- [Distilling session data into figments](essays/distilling_session_data_into_figments.html) | Blog | Coding sessions end and the reasoning dies with the transcript. Figment distills each session into decisions, rejected alternatives, and open threads, then feeds them back to the next session.
+- [What I want a coding agent to remember](essays/distilling_session_data_into_figments.html) | Blog | A decision about an ESP32 touch controller, a 309-message conversation and a Python script called Figment.
 
-# July 2026 
+# July 2026
 
 ## Writing
 
-- [An RTS-AI coach for Age of Empires II](essays/eval_driven_development_for_aoe2_copilot.html) | Blog | Spend the LLM only where judgment lives, run everything below it as deterministic reflexes, and test the whole thing with eval-driven development because TDD structurally can't.
+- [Teaching a game coach when to shut up](essays/eval_driven_development_for_aoe2_copilot.html) | Blog | I built a voice coach for Age of Empires II. The most useful feature turned out to be replay.
 
 # June 2026
 
 ## Writing
-- [The Philosophy of the "Permeable Mind"](essays/the_philosophy_of_the_permeable_mind.html) | Blog | On treating LLMs not as isolated chatbots but as a cognitive layer over our data: MCP, RAG, and designing the silent weaver.
+- [The permeable mind](essays/the_philosophy_of_the_permeable_mind.html) | Blog | How do you tell whether people stopped using a feature or you stopped counting them?
 
 ## Reading
 - [Self Service Data Analytics](https://claude.com/blog/how-anthropic-enables-self-service-data-analytics-with-claude) | Blog

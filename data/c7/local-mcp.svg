@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" width="960" height="384" role="img" aria-labelledby="title desc">
+<title id="title">Local MCP connections</title>
+<desc id="desc">Astra 6.3 in the MCP client connects over stdio to two Python bridges. They communicate over localhost with the Blender add-on and FreeCAD macro.</desc>
+<defs>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#5187b4" opacity=".16"/></pattern>
+ <linearGradient id="plate" x2="0" y2="1"><stop stop-color="#203c56"/><stop offset="1" stop-color="#12283d"/></linearGradient>
+ <style>
+ text {font:14px ui-monospace,monospace;fill:#b7cde0}
+ .head {font:600 19px system-ui,sans-serif;fill:#f2f8ff}
+ .title {letter-spacing:2px;fill:#8de3f9;font-size:14px}
+ .wire {stroke:#75c5de;stroke-width:1.5;fill:none}
+ .signal {stroke:#dcf8ff;stroke-width:3;stroke-dasharray:10 210;stroke-linecap:round;fill:none}
+ @media(prefers-reduced-motion:no-preference){.signal{animation:flow 3.6s linear infinite alternate}}
+ @keyframes flow {to{stroke-dashoffset:-220}}
+ </style>
+</defs>
+<rect width="100%" height="100%" fill="#0b1d30"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="22" y="35" class="title">LOCAL MCP</text><text x="938" y="35" text-anchor="end">C7-00 / 01</text>
+<path d="M22 52H938" stroke="#476782"/>
+<g text-anchor="middle">
+<path class="wire" d="M226 214H293V135H354M293 214V293H354M554 135H728M554 293H728"/><path class="signal" d="M226 214H293V135H354M293 214V293H354M554 135H728M554 293H728"/>
+<text x="292" y="116">stdio</text><text x="641" y="118">localhost</text><text x="641" y="276">localhost</text><g transform="translate(126 214)"><rect x="-100" y="-54" width="200" height="108" rx="10" fill="url(#plate)" stroke="#537490"/><text class="head" y="-5">Astra 6.3</text><text y="19">MCP client</text></g>
+<g transform="translate(454 135)"><rect x="-100" y="-54" width="200" height="108" rx="10" fill="url(#plate)" stroke="#537490"/><text class="head" y="-5">Blender bridge</text><text y="19">127.0.0.1:9877</text></g>
+<g transform="translate(454 293)"><rect x="-100" y="-54" width="200" height="108" rx="10" fill="url(#plate)" stroke="#537490"/><text class="head" y="-5">FreeCAD bridge</text><text y="19">127.0.0.1:9878</text></g>
+<g transform="translate(828 135)"><rect x="-100" y="-54" width="200" height="108" rx="10" fill="url(#plate)" stroke="#537490"/><path d="M-11 0L0 -6L11 0V12L0 18L-11 12ZM-11 0L0 6L11 0M0 6V18" transform="translate(0 -36)" fill="none" stroke="#9ceafa" stroke-width="1.6"/><text class="head" y="12">Blender add-on</text><text y="36">8 tools · bpy</text></g>
+<g transform="translate(828 293)"><rect x="-100" y="-54" width="200" height="108" rx="10" fill="url(#plate)" stroke="#537490"/><path d="M-12 5H12V17H-12ZM-12 0V-5M12 0V-5M-12 -3H12M-7 5V17M7 5V17" transform="translate(0 -36)" fill="none" stroke="#9ceafa" stroke-width="1.6"/><text class="head" y="12">FreeCAD macro</text><text y="36">6 tools · Qt</text></g>
+</g></svg>

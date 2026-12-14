@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "dateCreated": "2026-01-01",
+  "dateModified": "2026-12-13",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://surajgaud.github.io/#person",
+    "name": "Suraj Gaud",
+    "alternateName": "सूरज गौड़",
+    "url": "https://surajgaud.github.io/",
+    "email": "mailto:suraj.ug@gmail.com",
+    "jobTitle": "Senior Software Engineer",
+    "description": "Suraj Gaud is a senior software engineer at Adobe working on data platforms, product analytics, experimentation and AI agent infrastructure. He writes about engineering and personal projects.",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Adobe",
+      "url": "https://www.adobe.com/"
+    },
+    "knowsAbout": [
+      "Product Analytics",
+      "Data Platforms",
+      "Artificial Intelligence",
+      "Telemetry and Metrics",
+      "ML Infrastructure",
+      "Semantic Search & RAG",
+      "Multi-Agent Orchestration & LLM Routing",
+      "Harness and Loop Engineering",
+      "Eval-Driven Development",
+      "Distributed Systems",
+      "Kubernetes & Containers",
+      "SDKs & Client Libraries",
+      "Developer Tooling",
+      "Data Quality & Observability",
+      "Infrastructure as Code"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/surajgaud/",
+      "https://www.twitter.com/surajgaud_",
+      "https://github.com/surajgaud",
+      "https://www.instagram.com/surajgaud/"
+    ]
+  }
+}

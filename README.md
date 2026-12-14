@@ -1,35 +1,36 @@
-# surajgaud.github.io
+# Suraj Gaud’s site
 
-Personal site and writing, served directly by GitHub Pages from `main` — no build step runs in CI, so whatever's committed is what's live.
+GitHub Pages serves the committed HTML from `main`. The build generates the homepage, journal, essays, legacy redirects, sitemap and `llms.txt`. All pages can be previewed directly from disk.
 
-## Adding a new essay
+## Editing
 
-1. Write the essay as `data/<slug>.md`. First line must be a single `# Title` (used as the page title everywhere).
-2. Add an entry under the current month's `## Writing` section in `data/journal.md`:
-   ```
-   - [Title](essays/<slug>.html) | Blog | One-sentence excerpt.
-   ```
-   This file is the single source of truth for the homepage's Writing list and the `/journal.html` archive — both render from it at runtime.
-3. Generate the static essay page:
-   ```
-   npm install   # first time only
-   npm run build
-   ```
-   This runs `scripts/build-essays.js`, which reads every `data/*.md` (except `journal.md`) and writes a standalone `essays/<slug>.html` — real `<h1>`, meta description, OG/Twitter tags, canonical URL, and `BlogPosting` JSON-LD baked directly into the HTML, so it's readable by crawlers that don't execute JavaScript (GPTBot, ClaudeBot, PerplexityBot, CCBot).
-4. If the essay needs a date/description in search results or link previews, add an entry to the `META` object in `scripts/build-essays.js` (mirrors the one in `blog.html`) — these aren't reliably derivable from the markdown alone.
-5. Commit the `.md` source **and** the regenerated `essays/<slug>.html` together. `essays/` isn't build output in the disposable sense — it's what GitHub Pages actually serves, so it has to be committed.
-6. Update `sitemap.xml` with the new essay URL.
+Run `npm ci` after cloning. For each change run `npm run build` and `npm test`. Open `index.html` or run `npm run preview` to serve the site on port 4173. Commit source and generated pages together.
 
-## Local preview
+- The page templates and homepage copy live in `scripts/build-essays.js`. Shared styles and behavior live in `styles.css` and `site.js`.
+- Profile metadata lives in `data/profile.json`. Fonts and licenses are bundled in `fonts/`.
+- The C7 article has additional styles, WebGL geometry, scripts, drawings and measurement files under `data/c7/`.
+- The journal controls the order and excerpts on the homepage. The two most recent reading and listening entries appear there.
 
-No dev server is required for most of the site (plain HTML/CSS/JS), but `index.html`, `journal.html`, and `blog.html` fetch `data/*.md` at runtime, which browsers block under `file://`. Serve the repo root over HTTP to preview those:
+## Adding an essay
 
-```
-npx http-server -p 8080
+1. Create `data/<slug>.md` with a single first-line `# Title`. Keep the filename stable so that links keep working.
+2. Add a matching entry to `data/journal.md` in this format.
+
+```md
+# December 2026
+
+## Writing
+
+- [Title](essays/<slug>.html) | Blog | A short excerpt.
 ```
 
-`essays/*.html` pages are fully static and work even via `file://`.
+3. Set the exact publication date in the `published` object in the build script. Otherwise the build uses the first day of the journal month.
+4. Run the build and tests above. Old `blog.html?post=data/<slug>.md` links redirect only to published entries.
 
-## Legacy: blog.html
+## Visit counter
 
-`blog.html?post=data/<slug>.md` still works as a client-side renderer of any essay (kept for old bookmarked links), but its dynamic `<link rel="canonical">` points at the corresponding `essays/<slug>.html` — that's the URL that should be shared, indexed, and linked to.
+The footer uses [Abacus](https://github.com/JasonLovesDoggo/abacus) on the production origin only. A visit begins with a visible page load after 30 minutes without a tracked page load. The last page-load time is kept in local storage. Tabs share it, and the Web Locks API serializes updates where available. Reloads and navigation during the window read the shared count without incrementing it.
+
+The counter sends a site-wide key and omits the referrer, page path and cookies. Like any external network request, it exposes connection information such as the client IP to the service. Visitors using Do Not Track or Global Privacy Control, browsers without working local storage, and local previews skip the counter. The footer omits the number when the service fails.
+
+The public count is approximate. People can increment it manually, blockers can suppress it, and the provider controls availability and retention. It starts when the updated site goes live. There is no historical backfill.

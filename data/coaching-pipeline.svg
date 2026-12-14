@@ -44,7 +44,7 @@
 
     <rect x="558" y="208" width="204" height="56" rx="7" fill="#2a2318" stroke="#5b9bd5" stroke-width="1.6"/>
     <text x="660" y="231" font-size="14" letter-spacing="2" fill="#8fbde6">ADVISOR</text>
-    <text x="660" y="250" font-size="10.5" fill="#a4936f" font-family="ui-monospace,'SF Mono',Menlo,monospace">LLM · every 30-60 s</text>
+    <text x="660" y="250" font-size="10.5" fill="#a4936f" font-family="ui-monospace,'SF Mono',Menlo,monospace">LLM · at most twice a minute</text>
 
     <rect x="812" y="138" width="98" height="54" rx="7" fill="#2a2318" stroke="#7a6a48" stroke-width="1.3"/>
     <text x="861" y="170" font-size="14" letter-spacing="2" fill="#e9dcbe">VOICE</text>
@@ -52,7 +52,7 @@
 
   <g font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="10.5" fill="#a4936f" text-anchor="middle">
     <text x="88"  y="210">pixels</text>
-    <text x="246" y="210">~10 integers / 5 s</text>
+    <text x="246" y="210">HUD readings</text>
     <text x="421" y="210">rates · floats · pace</text>
     <text x="660" y="72">build order · age-up · float · idle vills</text>
     <text x="660" y="282">strategy · transitions · matchup</text>

@@ -1,198 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>
-        (function () {
-            var stored = localStorage.getItem('sg-theme');
-            var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            document.documentElement.setAttribute('data-theme', stored || (dark ? 'dark' : 'light'));
-        })();
-    </script>
-    <title>Journal | Suraj Gaud</title>
-    <meta name="description" content="A living log of what Suraj Gaud is reading, listening to, and writing — updated monthly.">
-    <link rel="canonical" href="https://surajgaud.github.io/journal.html">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Journal | Suraj Gaud">
-    <meta property="og:description" content="A living log of what Suraj Gaud is reading, listening to, and writing — updated monthly.">
-    <meta property="og:url" content="https://surajgaud.github.io/journal.html">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal · Suraj Gaud</title>
+<meta name="description" content="What Suraj Gaud has been writing, reading and listening to.">
+<link rel="canonical" href="https://surajgaud.github.io/journal.html">
+<meta property="og:site_name" content="Suraj Gaud">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Journal · Suraj Gaud">
+<meta property="og:description" content="What Suraj Gaud has been writing, reading and listening to.">
+<meta property="og:url" content="https://surajgaud.github.io/journal.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@surajgaud_">
+
+<script>try{const t=localStorage.getItem('sg-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="data/sun.svg">
+<link rel="stylesheet" href="styles.css">
+<script defer src="site.js"></script>
+
 </head>
-
-<body>
-    <!-- Animated Background -->
-    <div class="background-gradients">
-        <div class="gradient-blob blob-1"></div>
-        <div class="gradient-blob blob-2"></div>
-        <div class="gradient-blob blob-3"></div>
-    </div>
-
-    <!-- Glass Navbar -->
-    <nav class="navbar">
-        <a href="index.html" class="brand">
-            <span class="brand-text-wrapper">
-                <span class="brand-text-primary">Suraj Gaud</span>
-                <span class="brand-text-secondary">सूरज गौड़</span>
-            </span><span class="dot">.</span>
-        </a>
-    </nav>
-
-    <main class="main-content journal-content">
-        <h1 class="sr-only">Journal — Suraj Gaud's reading, listening, and writing log</h1>
-        <div class="journal-container" id="journal-container">
-            <!-- Content will be loaded dynamically -->
-            <div style="text-align: center; color: var(--text-secondary); padding: 2rem;">Loading journal...</div>
-        </div>
-    </main>
-
-    <!-- Social Dock Footer -->
-    <footer class="social-dock-footer">
-        <div class="social-dock">
-            <a href="mailto:suraj.ug@gmail.com" class="social-icon" title="Email">
-                <i class="fas fa-envelope"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/surajgaud/" target="_blank" class="social-icon" title="LinkedIn">
-                <i class="fab fa-linkedin"></i>
-            </a>
-            <a href="https://www.twitter.com/surajgaud_" target="_blank" class="social-icon" title="Twitter">
-                <i class="fab fa-twitter"></i>
-            </a>
-            <a href="https://www.instagram.com/surajgaud/?hl=en" target="_blank" class="social-icon" title="Instagram">
-                <i class="fab fa-instagram"></i>
-            </a>
-            <a href="https://github.com/surajgaud" target="_blank" class="social-icon" title="GitHub">
-                <i class="fab fa-github"></i>
-            </a>
-            <a href="javascript:void(0)" onclick="rickRoll()" class="social-icon" title="OnlyFans">
-                <i class="fas fa-heart" style="color: #ff0055;"></i>
-            </a>
-        </div>
-    </footer>
-
-    <script>
-        /* Match the theme chosen on the homepage */
-        (() => {
-            const stored = localStorage.getItem('sg-theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
-        })();
-
-        function rickRoll() {
-            window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ&ab_channel=RickAstley";
-        }
-
-        // Brand Name Animation Loop
-        const brandWrapper = document.querySelector('.brand-text-wrapper');
-        setInterval(() => {
-            brandWrapper.classList.toggle('show-hindi');
-        }, 4000);
-
-        // Fetch and Parse Journal Data
-        async function loadJournal() {
-            try {
-                const response = await fetch('data/journal.md');
-                if (!response.ok) throw new Error('Failed to load journal data');
-                const text = await response.text();
-                renderJournal(text);
-            } catch (error) {
-                console.error('Error:', error);
-                document.getElementById('journal-container').innerHTML = `
-                    <div style="text-align: center; color: var(--accent-1); padding: 2rem;">
-                        <p>Unable to load journal entries.</p>
-                        <small>Note: If viewing locally, you need a local server (CORS).</small>
-                    </div>`;
-            }
-        }
-
-        function renderJournal(md) {
-            const lines = md.split('\n');
-            const container = document.getElementById('journal-container');
-            container.innerHTML = ''; // Clear loading state
-
-            let currentMonthDiv = null;
-            let currentList = null;
-
-            lines.forEach(line => {
-                const trimmed = line.trim();
-
-                // H1: Month Title (# Month Year)
-                if (trimmed.startsWith('# ')) {
-                    const monthTitle = trimmed.substring(2);
-                    const monthDiv = document.createElement('div');
-                    monthDiv.className = 'month-block';
-
-                    const titleEl = document.createElement('h2');
-                    titleEl.className = 'section-title';
-                    titleEl.textContent = monthTitle;
-                    monthDiv.appendChild(titleEl);
-
-                    container.appendChild(monthDiv);
-                    currentMonthDiv = monthDiv;
-                }
-                // H2: Section Title (## Reading / ## Listening)
-                else if (trimmed.startsWith('## ')) {
-                    const sectionTitle = trimmed.substring(3);
-                    const secDiv = document.createElement('div');
-                    secDiv.className = 'journal-section-group';
-
-                    const subTitle = document.createElement('h3');
-                    subTitle.className = 'journal-section-label';
-                    subTitle.textContent = sectionTitle;
-
-                    currentList = document.createElement('ul');
-                    currentList.className = 'journal-list';
-
-                    secDiv.appendChild(subTitle);
-                    secDiv.appendChild(currentList);
-
-                    if (currentMonthDiv) {
-                        currentMonthDiv.appendChild(secDiv);
-                    } else {
-                        // Fallback if no month defined yet
-                        container.appendChild(secDiv);
-                    }
-                }
-                // List Item (- [Title](url) | Meta)
-                else if (trimmed.startsWith('- ')) {
-                    if (currentList) {
-                        // Regex to parse: - [Title](link) | Meta
-                        const match = trimmed.match(/- \[(.*?)\]\((.*?)\)(?:\s*\|\s*(.*))?/);
-                        if (match) {
-                            const [_, text, url, metaRaw] = match;
-                            // Format: [Title](url) | Tag | Excerpt — journal shows the Tag only
-                            const meta = (metaRaw || '').split('|')[0].trim();
-                            const external = /^[a-z][a-z0-9+.-]*:/i.test(url);
-                            const li = document.createElement('li');
-                            const a = document.createElement('a');
-                            a.href = url;
-                            a.className = 'journal-link';
-                            if (external) {
-                                a.target = '_blank';
-                                a.rel = 'noopener noreferrer';
-                            }
-                            const label = document.createElement('span');
-                            label.className = 'link-text';
-                            label.textContent = text;
-                            a.appendChild(label);
-                            if (meta) {
-                                const tag = document.createElement('span');
-                                tag.className = 'link-meta';
-                                tag.textContent = meta;
-                                a.appendChild(tag);
-                            }
-                            li.appendChild(a);
-                            currentList.appendChild(li);
-                        }
-                    }
-                }
-            });
-        }
-
-        window.addEventListener('DOMContentLoaded', loadJournal);
-    </script>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<a class="signature" href="index.html" aria-label="Suraj Gaud, home"><img width="32" height="32" src="data/sun.svg" alt=""><span lang="hi">सूरज गौड़</span></a>
+<nav aria-label="Main"><a href="index.html#writing">Writing</a><a href="journal.html" aria-current="page">Journal</a><a href="#contact">Contact</a>
+<button hidden id="themeToggle" aria-label="Switch color scheme"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></nav>
+</header>
+<main id="main"><article class="journal"><h1>Journal</h1>
+<section class="month"><h2>December 2026</h2><div>
+<h3>Writing</h3><ul><li><a href="essays/blender_freecad_mcp.html">MCP, beyond the browser.</a><small>Blog</small></li></ul>
+</div></section>
+<section class="month"><h2>November 2026</h2><div>
+<h3>Writing</h3><ul><li><a href="essays/accelerating_ui_ux_with_playwright_and_chrome_mcp.html">What I keep after a browser debugging session</a><small>Blog</small></li></ul>
+</div></section>
+<section class="month"><h2>August 2026</h2><div>
+<h3>Writing</h3><ul><li><a href="essays/distilling_session_data_into_figments.html">What I want a coding agent to remember</a><small>Blog</small></li></ul>
+</div></section>
+<section class="month"><h2>July 2026</h2><div>
+<h3>Writing</h3><ul><li><a href="essays/eval_driven_development_for_aoe2_copilot.html">Teaching a game coach when to shut up</a><small>Blog</small></li></ul>
+</div></section>
+<section class="month"><h2>June 2026</h2><div>
+<h3>Writing</h3><ul><li><a href="essays/the_philosophy_of_the_permeable_mind.html">The permeable mind</a><small>Blog</small></li></ul><h3>Reading</h3><ul><li><a href="https://claude.com/blog/how-anthropic-enables-self-service-data-analytics-with-claude">Self Service Data Analytics</a><small>Blog</small></li><li><a href="https://github.com/apple/container">Apple Containers</a><small>Repo</small></li></ul><h3>Listening</h3><ul><li><a href="https://open.spotify.com/playlist/37i9dQZF1DX3wwp27Epwn5">Bollywood Workout</a><small>Spotify</small></li><li><a href="https://open.spotify.com/playlist/37i9dQZF1DX8xfQRRX1PDm">Bollywood Dance</a><small>Spotify</small></li></ul>
+</div></section>
+<section class="month"><h2>May 2026</h2><div>
+<h3>Reading</h3><ul><li><a href="https://assets.anthropic.com/m/ec212e6566a0d47/original/Disrupting-the-first-reported-AI-orchestrated-cyber-espionage-campaign.pdf">Disrupting the First Reported AI Orchestrated Cyber Espionage Campaign</a><small>Paper</small></li><li><a href="https://dataintensive.net/">Designing Data-Intensive Applications</a><small>Book</small></li></ul>
+</div></section></article></main>
+<footer id="contact">
+<div><a class="email" href="mailto:suraj.ug@gmail.com">suraj.ug@gmail.com</a>
+<nav aria-label="Elsewhere"><a href="https://github.com/surajgaud">GitHub</a><a href="https://www.linkedin.com/in/surajgaud/">LinkedIn</a><a href="https://www.twitter.com/surajgaud_">Twitter</a><a href="https://www.instagram.com/surajgaud/">Instagram</a><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="A surprise">♥</a></nav></div>
+<div class="colophon"><span>Suraj Gaud</span><span id="visits" hidden title="Approximate visits across this site, counted by Abacus"></span><a href="#top">Back to top ↑</a></div>
+</footer>
 </body>
-
 </html>

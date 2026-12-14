@@ -1,489 +1,156 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>
-        (function () {
-            var stored = localStorage.getItem('sg-theme');
-            var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            document.documentElement.setAttribute('data-theme', stored || (dark ? 'dark' : 'light'));
-        })();
-    </script>
-    <title>Suraj Gaud · Senior Software &amp; Data Platform Engineer</title>
-    <meta name="description"
-        content="Suraj Gaud is a Senior Software &amp; Data Platform Engineer at Adobe Express, building AI-first data platforms, ML inferencing APIs, and semantic search systems. Essays on eval-driven development, LLM infrastructure, and distributed systems.">
-    <link rel="canonical" href="https://surajgaud.github.io/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suraj Gaud · Senior Software Engineer at Adobe</title>
+<meta name="description" content="Suraj Gaud is a senior software engineer at Adobe working on data platforms, product analytics, experimentation and AI agent infrastructure. He writes about engineering and personal projects.">
+<link rel="canonical" href="https://surajgaud.github.io/">
+<meta property="og:site_name" content="Suraj Gaud">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Suraj Gaud · Senior Software Engineer at Adobe">
+<meta property="og:description" content="Suraj Gaud is a senior software engineer at Adobe working on data platforms, product analytics, experimentation and AI agent infrastructure. He writes about engineering and personal projects.">
+<meta property="og:url" content="https://surajgaud.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@surajgaud_">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","dateCreated":"2026-01-01","dateModified":"2026-12-13","mainEntity":{"@type":"Person","@id":"https://surajgaud.github.io/#person","name":"Suraj Gaud","alternateName":"सूरज गौड़","url":"https://surajgaud.github.io/","email":"mailto:suraj.ug@gmail.com","jobTitle":"Senior Software Engineer","description":"Suraj Gaud is a senior software engineer at Adobe working on data platforms, product analytics, experimentation and AI agent infrastructure. He writes about engineering and personal projects.","worksFor":{"@type":"Organization","name":"Adobe","url":"https://www.adobe.com/"},"knowsAbout":["Product Analytics","Data Platforms","Artificial Intelligence","Telemetry and Metrics","ML Infrastructure","Semantic Search & RAG","Multi-Agent Orchestration & LLM Routing","Harness and Loop Engineering","Eval-Driven Development","Distributed Systems","Kubernetes & Containers","SDKs & Client Libraries","Developer Tooling","Data Quality & Observability","Infrastructure as Code"],"sameAs":["https://www.linkedin.com/in/surajgaud/","https://www.twitter.com/surajgaud_","https://github.com/surajgaud","https://www.instagram.com/surajgaud/"]}}</script>
+<script>try{const t=localStorage.getItem('sg-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="data/sun.svg">
+<link rel="stylesheet" href="styles.css">
+<script defer src="site.js"></script>
 
-    <!-- Open Graph / social + AI-crawler preview -->
-    <meta property="og:type" content="profile">
-    <meta property="og:site_name" content="Suraj Gaud">
-    <meta property="og:title" content="Suraj Gaud · Senior Software &amp; Data Platform Engineer">
-    <meta property="og:description"
-        content="Building AI-first data platforms, ML inferencing APIs, and semantic search at Adobe Express. Essays on eval-driven development, LLM infrastructure, and distributed systems.">
-    <meta property="og:url" content="https://surajgaud.github.io/">
-    <meta property="profile:first_name" content="Suraj">
-    <meta property="profile:last_name" content="Gaud">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:site" content="@surajgaud_">
-    <meta name="twitter:title" content="Suraj Gaud · Senior Software &amp; Data Platform Engineer">
-    <meta name="twitter:description"
-        content="Building AI-first data platforms, ML inferencing APIs, and semantic search at Adobe Express.">
-
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- JSON-LD: Person / ProfilePage — see Task 2 -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "dateCreated": "2026-01-01",
-        "dateModified": "2026-07-09",
-        "mainEntity": {
-            "@type": "Person",
-            "@id": "https://surajgaud.github.io/#person",
-            "name": "Suraj Gaud",
-            "alternateName": "सूरज गौड़",
-            "url": "https://surajgaud.github.io/",
-            "email": "mailto:suraj.ug@gmail.com",
-            "jobTitle": "Senior Software & Data Platform Engineer",
-            "description": "Suraj Gaud builds AI-first data platforms, ML inferencing APIs, semantic search, and the SDKs/client libraries that keep data collection consistent across large-scale TypeScript codebases.",
-            "worksFor": {
-                "@type": "Organization",
-                "name": "Adobe",
-                "url": "https://www.adobe.com/"
-            },
-            "knowsAbout": [
-                "ML Infrastructure",
-                "Semantic Search & RAG",
-                "Multi-Agent Orchestration & LLM Routing",
-                "Harness and Loop Engineering",
-                "Eval-Driven Development",
-                "Distributed Systems",
-                "Kubernetes & Containers",
-                "SDKs & Client Libraries",
-                "Developer Tooling",
-                "Data Quality & Observability",
-                "Infrastructure as Code"
-            ],
-            "sameAs": [
-                "https://www.linkedin.com/in/surajgaud/",
-                "https://www.twitter.com/surajgaud_",
-                "https://github.com/surajgaud",
-                "https://www.instagram.com/surajgaud/"
-            ]
-        }
-    }
-    </script>
 </head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<a class="signature" href="index.html" aria-label="Suraj Gaud, home"><img width="32" height="32" src="data/sun.svg" alt=""><span lang="hi">सूरज गौड़</span></a>
+<nav aria-label="Main"><a href="index.html#writing">Writing</a><a href="journal.html">Journal</a><a href="#contact">Contact</a>
+<button hidden id="themeToggle" aria-label="Switch color scheme"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></nav>
+</header>
+<main id="main">
+<section class="intro" id="about">
+<div><h1>Suraj Gaud</h1>
+<p>I’m a senior software engineer at Adobe. Where I focus on data platforms, analytics and AI agent infrastructure.</p>
+<p>This is my personal blog. I <a href="#writing">write</a> about the engineering decisions behind that work and what I learn building things of my own.</p></div>
+<svg class="hills" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 310" aria-hidden="true">
+<defs><clipPath id="disk"><circle cx="262" cy="130" r="87"/></clipPath></defs>
+<g fill="#d9502b" clip-path="url(#disk)"><rect x="175" y="42" width="174" height="72"/>
+<rect x="175" y="114" width="174" height="3.80"/>
+<rect x="175" y="118" width="174" height="3.67"/>
+<rect x="175" y="122" width="174" height="3.54"/>
+<rect x="175" y="126" width="174" height="3.41"/>
+<rect x="175" y="130" width="174" height="3.28"/>
+<rect x="175" y="134" width="174" height="3.15"/>
+<rect x="175" y="138" width="174" height="3.02"/>
+<rect x="175" y="142" width="174" height="2.89"/>
+<rect x="175" y="146" width="174" height="2.76"/>
+<rect x="175" y="150" width="174" height="2.63"/>
+<rect x="175" y="154" width="174" height="2.50"/>
+<rect x="175" y="158" width="174" height="2.37"/>
+<rect x="175" y="162" width="174" height="2.24"/>
+<rect x="175" y="166" width="174" height="2.11"/>
+<rect x="175" y="170" width="174" height="1.98"/>
+<rect x="175" y="174" width="174" height="1.85"/>
+<rect x="175" y="178" width="174" height="1.72"/>
+<rect x="175" y="182" width="174" height="1.59"/>
+<rect x="175" y="186" width="174" height="1.46"/>
+<rect x="175" y="190" width="174" height="1.33"/>
+<rect x="175" y="194" width="174" height="1.20"/>
+<rect x="175" y="198" width="174" height="1.07"/>
+<rect x="175" y="202" width="174" height="0.94"/>
+</g><g fill="none" stroke="currentColor" stroke-linecap="round">
+<path transform="translate(93 87) scale(0.8)" stroke-width="2" d="M-14 -4Q-3 -3 0 3 Q4 -5 14 -8"/>
+<path transform="translate(119 72) scale(0.56)" stroke-width="2" d="M-14 -4Q-3 -3 0 3 Q4 -5 14 -8"/>
+<path transform="translate(144 83) scale(0.44)" stroke-width="2" d="M-14 -4Q-3 -3 0 3 Q4 -5 14 -8"/>
+<path d="M10 191C67 173 83 113 133 133 185 153 184 206 252 191 311 178 359 122 432 158 L460 310 H0 Z" stroke="none" fill="var(--bg,#faf8f1)"/>
+<path d="M10.0 191.0C67.0 173.0 83.0 113.0 133.0 133.0 185.0 153.0 184.0 206.0 252.0 191.0 311.0 178.0 359.0 122.0 432.0 158.0" stroke-width="0.95" opacity="0.66"/>
+<path d="M10.7 193.7C67.7 174.8 83.6 118.3 133.1 136.9 185.7 155.3 184.8 207.0 252.4 192.5 311.2 180.2 359.2 124.6 432.5 160.5" stroke-width="0.95" opacity="0.66"/>
+<path d="M11.4 196.4C68.4 176.5 84.2 123.6 133.2 140.8 186.4 157.6 185.5 208.0 252.8 194.1 311.5 182.3 359.5 127.2 433.1 162.9" stroke-width="0.95" opacity="0.66"/>
+<path d="M12.1 199.1C69.1 178.3 84.8 128.9 133.2 144.8 187.1 159.9 186.3 209.0 253.2 195.6 311.7 184.5 359.7 129.8 433.6 165.4" stroke-width="0.95" opacity="0.66"/>
+<path d="M12.8 201.8C69.8 180.1 85.5 134.2 133.3 148.7 187.8 162.2 187.1 210.0 253.5 197.2 311.9 186.6 359.9 132.5 434.2 167.8" stroke-width="0.95" opacity="0.66"/>
+<path d="M13.5 204.5C70.5 181.8 86.1 139.5 133.4 152.6 188.5 164.5 187.8 211.0 253.9 198.7 312.2 188.8 360.2 135.1 434.7 170.3" stroke-width="0.95" opacity="0.66"/>
+<path d="M14.2 207.2C71.2 183.6 86.7 144.8 133.5 156.5 189.2 166.8 188.6 212.0 254.3 200.2 312.4 190.9 360.4 137.7 435.2 172.8" stroke-width="0.95" opacity="0.66"/>
+<path d="M14.8 209.8C71.8 185.4 87.3 150.2 133.5 160.5 189.8 169.2 189.4 213.0 254.7 201.8 312.6 193.1 360.6 140.3 435.8 175.2" stroke-width="0.95" opacity="0.66"/>
+<path d="M15.5 212.5C72.5 187.2 87.9 155.5 133.6 164.4 190.5 171.5 190.2 214.0 255.1 203.3 312.8 195.2 360.8 142.9 436.3 177.7" stroke-width="0.95" opacity="0.66"/>
+<path d="M16.2 215.2C73.2 188.9 88.5 160.8 133.7 168.3 191.2 173.8 190.9 215.0 255.5 204.8 313.1 197.4 361.1 145.5 436.8 180.2" stroke-width="0.95" opacity="0.66"/>
+<path d="M16.9 217.9C73.9 190.7 89.2 166.1 133.8 172.2 191.9 176.1 191.7 216.0 255.8 206.4 313.3 199.5 361.3 148.2 437.4 182.6" stroke-width="0.95" opacity="0.66"/>
+<path d="M17.6 220.6C74.6 192.5 89.8 171.4 133.8 176.2 192.6 178.4 192.5 217.0 256.2 207.9 313.5 201.7 361.5 150.8 437.9 185.1" stroke-width="0.95" opacity="0.66"/>
+<path d="M18.3 223.3C75.3 194.2 90.4 176.7 133.9 180.1 193.3 180.7 193.2 218.0 256.6 209.5 313.8 203.8 361.8 153.4 438.5 187.5" stroke-width="0.95" opacity="0.66"/>
+<path d="M19.0 226.0C76.0 196.0 91.0 182.0 134.0 184.0 194.0 183.0 194.0 219.0 257.0 211.0 314.0 206.0 362.0 156.0 439.0 190.0" stroke-width="0.95" opacity="0.66"/>
+<path d="M0 184C64 145 92 173 144 196 202 221 230 226 281 192 332 157 387 173 447 201 L460 310 H0 Z" stroke="none" fill="var(--bg,#faf8f1)"/>
+<path d="M0.0 184.0C64.0 145.0 92.0 173.0 144.0 196.0 202.0 221.0 230.0 226.0 281.0 192.0 332.0 157.0 387.0 173.0 447.0 201.0" stroke-width="1.2" opacity="0.85"/>
+<path d="M0.8 187.3C64.3 148.4 92.9 175.3 144.9 197.8 202.7 222.3 230.5 227.3 281.6 194.2 332.1 160.4 387.1 175.8 446.9 203.8" stroke-width="1.2" opacity="0.85"/>
+<path d="M1.6 190.6C64.6 151.9 93.8 177.6 145.8 199.6 203.4 223.6 231.0 228.6 282.2 196.4 332.1 163.9 387.1 178.6 446.9 206.5" stroke-width="1.2" opacity="0.85"/>
+<path d="M2.4 193.9C64.9 155.3 94.6 179.9 146.6 201.4 204.1 224.9 231.5 229.9 282.9 198.6 332.2 167.3 387.2 181.4 446.8 209.2" stroke-width="1.2" opacity="0.85"/>
+<path d="M3.2 197.2C65.2 158.8 95.5 182.2 147.5 203.2 204.8 226.2 232.0 231.2 283.5 200.8 332.2 170.8 387.2 184.2 446.8 212.0" stroke-width="1.2" opacity="0.85"/>
+<path d="M4.1 200.6C65.6 162.2 96.4 184.6 148.4 205.1 205.4 227.6 232.5 232.6 284.1 202.9 332.3 174.2 387.3 187.1 446.7 214.8" stroke-width="1.2" opacity="0.85"/>
+<path d="M4.9 203.9C65.9 165.6 97.2 186.9 149.2 206.9 206.1 228.9 233.0 233.9 284.8 205.1 332.4 177.6 387.4 189.9 446.6 217.5" stroke-width="1.2" opacity="0.85"/>
+<path d="M5.7 207.2C66.2 169.1 98.1 189.2 150.1 208.7 206.8 230.2 233.5 235.2 285.4 207.3 332.4 181.1 387.4 192.7 446.6 220.2" stroke-width="1.2" opacity="0.85"/>
+<path d="M6.5 210.5C66.5 172.5 99.0 191.5 151.0 210.5 207.5 231.5 234.0 236.5 286.0 209.5 332.5 184.5 387.5 195.5 446.5 223.0" stroke-width="1.2" opacity="0.85"/>
+<path d="M7.3 213.8C66.8 175.9 99.9 193.8 151.9 212.3 208.2 232.8 234.5 237.8 286.6 211.7 332.6 187.9 387.6 198.3 446.4 225.8" stroke-width="1.2" opacity="0.85"/>
+<path d="M8.1 217.1C67.1 179.4 100.8 196.1 152.8 214.1 208.9 234.1 235.0 239.1 287.2 213.9 332.6 191.4 387.6 201.1 446.4 228.5" stroke-width="1.2" opacity="0.85"/>
+<path d="M8.9 220.4C67.4 182.8 101.6 198.4 153.6 215.9 209.6 235.4 235.5 240.4 287.9 216.1 332.7 194.8 387.7 203.9 446.3 231.2" stroke-width="1.2" opacity="0.85"/>
+<path d="M9.8 223.8C67.8 186.2 102.5 200.8 154.5 217.8 210.2 236.8 236.0 241.8 288.5 218.2 332.8 198.2 387.8 206.8 446.2 234.0" stroke-width="1.2" opacity="0.85"/>
+<path d="M10.6 227.1C68.1 189.7 103.4 203.1 155.4 219.6 210.9 238.1 236.5 243.1 289.1 220.4 332.8 201.7 387.8 209.6 446.2 236.8" stroke-width="1.2" opacity="0.85"/>
+<path d="M11.4 230.4C68.4 193.1 104.2 205.4 156.2 221.4 211.6 239.4 237.0 244.4 289.8 222.6 332.9 205.1 387.9 212.4 446.1 239.5" stroke-width="1.2" opacity="0.85"/>
+<path d="M12.2 233.7C68.7 196.6 105.1 207.7 157.1 223.2 212.3 240.7 237.5 245.7 290.4 224.8 332.9 208.6 387.9 215.2 446.1 242.2" stroke-width="1.2" opacity="0.85"/>
+<path d="M13.0 237.0C69.0 200.0 106.0 210.0 158.0 225.0 213.0 242.0 238.0 247.0 291.0 227.0 333.0 212.0 388.0 218.0 446.0 245.0" stroke-width="1.2" opacity="0.85"/>
+<path d="M35 244C109 200 139 194 192 213 242 231 274 252 333 215 371 190 405 177 459 178 L460 310 H0 Z" stroke="none" fill="var(--bg,#faf8f1)"/>
+<path d="M35.0 244.0C109.0 200.0 139.0 194.0 192.0 213.0 242.0 231.0 274.0 252.0 333.0 215.0 371.0 190.0 405.0 177.0 459.0 178.0" stroke-width="1.6" opacity="1"/>
+<path d="M38.5 244.8C111.9 202.5 141.8 197.5 194.1 216.0 243.9 233.5 276.0 253.5 334.3 217.0 372.4 192.0 405.3 179.0 458.3 179.6" stroke-width="1.6" opacity="1"/>
+<path d="M42.0 245.5C114.7 205.0 144.6 201.0 196.2 218.9 245.8 236.0 277.9 255.0 335.6 219.0 373.9 194.1 405.6 181.0 457.7 181.1" stroke-width="1.6" opacity="1"/>
+<path d="M45.4 246.3C117.6 207.4 147.4 204.6 198.3 221.9 247.7 238.6 279.9 256.4 336.9 221.0 375.3 196.1 405.9 183.0 457.0 182.7" stroke-width="1.6" opacity="1"/>
+<path d="M48.9 247.0C120.4 209.9 150.2 208.1 200.4 224.8 249.6 241.1 281.8 257.9 338.1 223.0 376.7 198.2 406.1 185.0 456.3 184.3" stroke-width="1.6" opacity="1"/>
+<path d="M52.4 247.8C123.3 212.4 153.0 211.6 202.5 227.8 251.5 243.6 283.8 259.4 339.4 225.0 378.1 200.2 406.4 187.0 455.7 185.9" stroke-width="1.6" opacity="1"/>
+<path d="M55.9 248.6C126.1 214.9 155.9 215.1 204.6 230.7 253.4 246.1 285.7 260.9 340.7 227.0 379.6 202.3 406.7 189.0 455.0 187.4" stroke-width="1.6" opacity="1"/>
+<path d="M59.3 249.3C129.0 217.3 158.7 218.7 206.7 233.7 255.3 248.7 287.7 262.3 342.0 229.0 381.0 204.3 407.0 191.0 454.3 189.0" stroke-width="1.6" opacity="1"/>
+<path d="M62.8 250.1C131.9 219.8 161.5 222.2 208.8 236.6 257.2 251.2 289.6 263.8 343.3 231.0 382.4 206.4 407.3 193.0 453.7 190.6" stroke-width="1.6" opacity="1"/>
+<path d="M66.3 250.9C134.7 222.3 164.3 225.7 210.9 239.6 259.1 253.7 291.6 265.3 344.6 233.0 383.9 208.4 407.6 195.0 453.0 192.1" stroke-width="1.6" opacity="1"/>
+<path d="M69.8 251.6C137.6 224.8 167.1 229.2 213.0 242.5 261.0 256.2 293.5 266.8 345.9 235.0 385.3 210.5 407.9 197.0 452.3 193.7" stroke-width="1.6" opacity="1"/>
+<path d="M73.2 252.4C140.4 227.2 169.9 232.8 215.0 245.5 263.0 258.8 295.5 268.2 347.1 237.0 386.7 212.5 408.1 199.0 451.7 195.3" stroke-width="1.6" opacity="1"/>
+<path d="M76.7 253.1C143.3 229.7 172.7 236.3 217.1 248.4 264.9 261.3 297.4 269.7 348.4 239.0 388.1 214.6 408.4 201.0 451.0 196.9" stroke-width="1.6" opacity="1"/>
+<path d="M80.2 253.9C146.1 232.2 175.5 239.8 219.2 251.4 266.8 263.8 299.4 271.2 349.7 241.0 389.6 216.6 408.7 203.0 450.3 198.4" stroke-width="1.6" opacity="1"/>
+<path d="M83.7 254.7C149.0 234.7 178.3 243.3 221.3 254.3 268.7 266.3 301.3 272.7 351.0 243.0 391.0 218.7 409.0 205.0 449.7 200.0" stroke-width="1.6" opacity="1"/>
+<path d="M87.1 255.4C151.9 237.1 181.1 246.9 223.4 257.3 270.6 268.9 303.3 274.1 352.3 245.0 392.4 220.7 409.3 207.0 449.0 201.6" stroke-width="1.6" opacity="1"/>
+<path d="M90.6 256.2C154.7 239.6 184.0 250.4 225.5 260.2 272.5 271.4 305.2 275.6 353.6 247.0 393.9 222.8 409.6 209.0 448.3 203.1" stroke-width="1.6" opacity="1"/>
+<path d="M94.1 257.0C157.6 242.1 186.8 253.9 227.6 263.2 274.4 273.9 307.2 277.1 354.9 249.0 395.3 224.8 409.9 211.0 447.7 204.7" stroke-width="1.6" opacity="1"/>
+<path d="M97.6 257.7C160.4 244.6 189.6 257.4 229.7 266.1 276.3 276.4 309.1 278.6 356.1 251.0 396.7 226.9 410.1 213.0 447.0 206.3" stroke-width="1.6" opacity="1"/>
+<path d="M101.0 258.5C163.3 247.0 192.4 261.0 231.8 269.1 278.2 279.0 311.1 280.0 357.4 253.0 398.1 228.9 410.4 215.0 446.3 207.9" stroke-width="1.6" opacity="1"/>
+<path d="M104.5 259.2C166.1 249.5 195.2 264.5 233.9 272.0 280.1 281.5 313.0 281.5 358.7 255.0 399.6 231.0 410.7 217.0 445.7 209.4" stroke-width="1.6" opacity="1"/>
+<path d="M108.0 260.0C169.0 252.0 198.0 268.0 236.0 275.0 282.0 284.0 315.0 283.0 360.0 257.0 401.0 233.0 411.0 219.0 445.0 211.0" stroke-width="1.6" opacity="1"/>
+</g></svg>
 
-<body data-hero="2">
-    <!-- Themed background base -->
-    <div class="bg-base" aria-hidden="true"></div>
-    <!-- Ambient background -->
-    <div class="ambient" aria-hidden="true">
-        <div class="wash"></div>
-        <div class="wash two"></div>
-        <div class="wash three"></div>
-    </div>
-    <div class="grain" aria-hidden="true"></div>
-
-    <!-- Navbar -->
-    <nav class="navbar" id="navbar">
-        <a href="#top" class="brand">
-            <span class="brand-text-wrapper">
-                <span class="brand-text-primary">Suraj Gaud</span>
-                <span class="brand-text-secondary">सूरज गौड़</span>
-            </span><span class="dot">.</span>
-        </a>
-        <div class="nav-right">
-            <div class="nav-links">
-                <a href="#about" class="nav-link">About</a>
-                <a href="#writing" class="nav-link">Writing</a>
-                <a href="#now" class="nav-link">Now</a>
-            </div>
-            <button class="icon-btn theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
-                <i class="fa-solid fa-sun sun"></i>
-                <i class="fa-solid fa-moon moon"></i>
-            </button>
-        </div>
-    </nav>
-
-    <main id="top">
-        <!-- ============================ HERO ============================ -->
-        <section class="hero">
-            <div class="wrap">
-
-                <!-- HERO — The layer beneath -->
-                <div class="hero-v hero-v2">
-                    <div class="watermark" aria-hidden="true">सूरज</div>
-
-                    <div class="hero2-main">
-                        <h1 class="sr-only">Suraj Gaud — Senior Software &amp; Data Platform Engineer at Adobe Express</h1>
-                        <p class="signature reveal d1">
-                            <span class="sig-name">Suraj Gaud</span>
-                            <span class="sig-sep" aria-hidden="true"></span>
-                            <span class="sig-role">Sr. Software &amp; Data Platform Engineer</span>
-                        </p>
-                        <div class="status-row reveal d3">
-                            <span class="status-now">Currently <a href="#about" class="inline-link">@ Adobe Express</a></span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ============================ ABOUT ============================ -->
-        <section class="section" id="about">
-            <div class="wrap">
-                <div class="section-head reveal">
-                    <span class="eyebrow">A little context</span>
-                    <h2>I build the layer most people depend on but never see.</h2>
-                </div>
-                <div class="about-grid">
-                    <div class="about-copy reveal d1">
-                        <p>
-                            Right now I'm building an <strong>AI-first data platform</strong> for engineering and
-                            product at Adobe Express, ML inferencing APIs that help with personalization, along with
-                            semantic search and a network of connected data systems that help with faster data discovery
-                            and insights for everyone.
-                        </p>
-                        <p>
-                            Most of it lives in the layer underneath: <strong>SDKs and client libraries</strong>
-                            that keep data collection consistent, working accross million-plus
-                            TypeScript files to deliver the most advanced tooling available.
-                        </p>
-                        <p>
-                            You'll find me ramble about IaC, monoliths or distributed systems,
-                            always chasing <strong>“speed-of-light” engineering</strong>: fast iteration, high
-                            ownership, and pragmatic calls under real production constraints.
-                        </p>
-                    </div>
-                    <div class="focus-card reveal d2">
-                        <div class="k">// things I think about</div>
-                        <div class="chips">
-                            <span class="chip">ML Infrastructure</span>
-                            <span class="chip">Semantic Search & RAG</span>
-                            <span class="chip">Multi Agent Orchestration & LLM Routing</span>
-                            <span class="chip">Harness and Loop Engineering</span>
-                            <span class="chip">Eval Driven Development</span>
-                            <span class="chip">Distributed Systems</span>
-                            <span class="chip">Kubernetes &amp; Containers</span>
-                            <span class="chip">SDKs &amp; Client Libraries</span>
-                            <span class="chip">Developer Tooling</span>
-                            <span class="chip">Data Quality & Observability</span>
-                            
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============================ WRITING ============================ -->
-        <section class="section" id="writing">
-            <div class="wrap">
-                <div class="section-head reveal">
-                    <h2>Writing<span class="accent">.</span></h2>
-                </div>
-                <div class="post-list" id="postList">
-                    <a href="essays/accelerating_ui_ux_with_playwright_and_chrome_mcp.html" class="post reveal d1">
-                        <div class="post-main">
-                            <div class="post-meta">
-                                <span class="post-tag">Blog</span>
-                                <span>November 2026</span>
-                                <span>· 5 min</span>
-                            </div>
-                            <h3>Accelerating UI/UX development with Playwright and Chrome MCP</h3>
-                            <p class="excerpt">Two MCP servers, two jobs: Chrome DevTools for the live debugging loop, Playwright for the spec in CI — default config, shared browser attach, and what to commit.</p>
-                        </div>
-                        <span class="post-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                    </a>
-                    <a href="essays/distilling_session_data_into_figments.html" class="post reveal d2">
-                        <div class="post-main">
-                            <div class="post-meta">
-                                <span class="post-tag">Blog</span>
-                                <span>August 2026</span>
-                                <span>· 5 min</span>
-                            </div>
-                            <h3>Distilling session data into figments</h3>
-                            <p class="excerpt">Coding sessions end and the reasoning dies with the transcript. Figment distills each session into decisions, rejected alternatives, and open threads, then feeds them back to the next session.</p>
-                        </div>
-                        <span class="post-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                    </a>
-                    <a href="essays/eval_driven_development_for_aoe2_copilot.html" class="post reveal d3">
-                        <div class="post-main">
-                            <div class="post-meta">
-                                <span class="post-tag">Blog</span>
-                                <span>July 2026</span>
-                                <span>· 9 min</span>
-                            </div>
-                            <h3>An RTS-AI coach for Age of Empires II</h3>
-                            <p class="excerpt">Building a real-time AoE2 copilot: spend the LLM only where judgment lives, run everything below it as deterministic reflexes, and test the whole thing with eval-driven development because TDD structurally can't.</p>
-                        </div>
-                        <span class="post-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                    </a>
-                    <a href="essays/the_philosophy_of_the_permeable_mind.html" class="post reveal d4">
-                        <div class="post-main">
-                            <div class="post-meta">
-                                <span class="post-tag">Blog</span>
-                                <span>June 2026</span>
-                                <span>· 2 min</span>
-                            </div>
-                            <h3>The Philosophy of the "Permeable Mind"</h3>
-                            <p class="excerpt">On treating LLMs not as isolated chatbots but as a cognitive layer over our data: MCP, RAG, and designing the silent weaver.</p>
-                        </div>
-                        <span class="post-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============================ NOW ============================ -->
-        <section class="section" id="now">
-            <div class="wrap">
-                <div class="section-head reveal">
-                    <span class="eyebrow">Now</span>
-                    <h2>What's in rotation.</h2>
-                    <p>A living log of what's filling my head and my headphones.</p>
-                </div>
-                <div class="now-grid">
-                    <div class="now-col reveal d1">
-                        <h3><i class="fa-solid fa-book-open"></i> Reading</h3>
-                        <!-- Synced from data/journal.md; static fallback for offline/file:// -->
-                        <div class="now-col-body" id="nowReading">
-                            <div class="now-month">June 2026</div>
-                            <ul class="now-list">
-                                <li><a class="now-link" target="_blank" rel="noopener" href="https://claude.com/blog/how-anthropic-enables-self-service-data-analytics-with-claude"><span class="t">Self-Service Data Analytics with Claude</span><span class="m">Blog</span></a></li>
-                                <li><a class="now-link" target="_blank" rel="noopener" href="https://github.com/apple/container"><span class="t">Apple Containers</span><span class="m">Repo</span></a></li>
-                            </ul>
-                            <div class="now-month">May 2026</div>
-                            <ul class="now-list">
-                                <li><a class="now-link" target="_blank" rel="noopener" href="https://assets.anthropic.com/m/ec212e6566a0d47/original/Disrupting-the-first-reported-AI-orchestrated-cyber-espionage-campaign.pdf"><span class="t">Disrupting the First AI-Orchestrated Cyber Espionage Campaign</span><span class="m">Paper</span></a></li>
-                                <li><a class="now-link" target="_blank" rel="noopener" href="https://dataintensive.net/"><span class="t">Designing Data-Intensive Applications</span><span class="m">Book</span></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="now-col reveal d2">
-                        <h3><i class="fa-solid fa-headphones"></i> Listening</h3>
-                        <div class="now-col-body" id="nowListening">
-                            <div class="now-month">June 2026</div>
-                            <ul class="now-list">
-                                <li><a class="now-link" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/37i9dQZF1DX3wwp27Epwn5"><span class="t">Bollywood Workout</span><span class="m">Spotify</span></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ============================ FOOTER ============================ -->
-    <footer class="footer">
-        <div class="wrap">
-            <div class="footer-top">
-                <div class="footer-cta reveal">
-                    <h2>I can be reached at</h2>
-                    <p><a href="mailto:suraj.ug@gmail.com" class="inline-link mail">suraj.ug@gmail.com</a>, or through any of the channels</p>
-                </div>
-                <div class="social-dock reveal d1">
-                    <a href="mailto:suraj.ug@gmail.com" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://www.linkedin.com/in/surajgaud/" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://www.twitter.com/surajgaud_" target="_blank" class="social-icon" title="Twitter"><i class="fab fa-x-twitter"></i></a>
-                    <a href="https://www.instagram.com/surajgaud/?hl=en" target="_blank" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://github.com/surajgaud" target="_blank" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="javascript:void(0)" onclick="rickRoll()" class="social-icon heart" title="OnlyFans"><i class="fas fa-heart"></i></a>
-                </div>
-            </div>
-            <div class="colophon">
-                <span><a href="#top">back to top ↑</a></span>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        /* ---------- Theme ---------- */
-        const root = document.documentElement;
-        const stored = localStorage.getItem('sg-theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        root.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
-        document.getElementById('themeToggle').addEventListener('click', () => {
-            const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            root.setAttribute('data-theme', next);
-            localStorage.setItem('sg-theme', next);
-        });
-
-        /* ---------- Brand Hindi toggle ---------- */
-        const brandWrapper = document.querySelector('.brand-text-wrapper');
-        setInterval(() => brandWrapper.classList.toggle('show-hindi'), 4000);
-
-        /* ---------- Rickroll ---------- */
-        function rickRoll() {
-            window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ&ab_channel=RickAstley";
-        }
-
-        /* ---------- Reveal on scroll ---------- */
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-        function observeReveals() { document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el)); }
-        function revealVisible() {
-            document.querySelectorAll('.reveal:not(.in)').forEach(el => {
-                const r = el.getBoundingClientRect();
-                if (r.top < window.innerHeight * 0.95) el.classList.add('in');
-            });
-        }
-        function initReveals() {
-            observeReveals();
-            revealVisible();
-        }
-        if (document.readyState === 'complete' || document.readyState === 'interactive') {
-            requestAnimationFrame(initReveals);
-        } else {
-            window.addEventListener('DOMContentLoaded', () => requestAnimationFrame(initReveals));
-        }
-        window.addEventListener('load', revealVisible);
-        // safety net: never leave content invisible
-        setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(el => {
-            if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in');
-        }), 1200);
-
-        /* ---------- Now: sync from data/journal.md (single source of truth) ---------- */
-        function setupNowScroll() {
-            document.querySelectorAll('.now-col-body').forEach(el => {
-                const update = () => {
-                    const can = el.scrollHeight > el.clientHeight + 1;
-                    el.classList.toggle('can-scroll', can);
-                    el.classList.toggle('at-bottom', can && el.scrollTop + el.clientHeight >= el.scrollHeight - 2);
-                };
-                update();
-                if (!el.dataset.scrollBound) {
-                    el.addEventListener('scroll', update, { passive: true });
-                    el.dataset.scrollBound = '1';
-                }
-            });
-        }
-
-        const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-        function essayHref(path) {
-            if (!path || /^[a-z][a-z0-9+.-]*:/i.test(path)) return path;
-            try {
-                return new URL(path, window.location.href).href;
-            } catch {
-                return path;
-            }
-        }
-
-        // Resolve a writing-list URL to its source markdown (for read-time estimation).
-        // "essays/foo.html" -> "data/foo.md" (essay slug == md filename stem, see scripts/build-essays.js)
-        // "blog.html?post=data/foo.md" -> "data/foo.md" (legacy fallback links)
-        function postPath(url) {
-            const essayMatch = url.match(/^essays\/([^/?#]+)\.html$/);
-            if (essayMatch) return `data/${essayMatch[1]}.md`;
-            const i = url.indexOf('?post=');
-            if (i < 0) return null;
-            const p = decodeURIComponent(url.slice(i + 6).split('&')[0]);
-            return /\.md$/.test(p) ? p : null;
-        }
-        async function readMinutes(path) {
-            try {
-                const r = await fetch(path);
-                if (!r.ok) return null;
-                const words = (await r.text()).trim().split(/\s+/).filter(Boolean).length;
-                return Math.max(1, Math.round(words / 200));
-            } catch { return null; }
-        }
-        function fixWritingLinks() {
-            document.querySelectorAll('#postList a.post[href]').forEach(a => {
-                const raw = a.getAttribute('href');
-                if (raw) a.setAttribute('href', essayHref(raw));
-            });
-        }
-
-        async function renderWriting(entries) {
-            const el = document.getElementById('postList');
-            if (!el || !entries.length) return;
-            const cards = await Promise.all(entries.map(async (e, i) => {
-                const path = postPath(e.url);
-                const mins = path ? await readMinutes(path) : null;
-                const tag = e.fields[0] || 'Writing';
-                const excerpt = e.fields[1] || '';
-                const meta = `<span class="post-tag">${esc(tag)}</span><span>${esc(e.month)}</span>`
-                    + (mins ? `<span>· ${mins} min</span>` : '');
-                const href = essayHref(e.url);
-                if (!href || !e.title) return '';
-                return `<a href="${esc(href)}" class="post reveal d${Math.min(i + 1, 5)}">`
-                    + `<div class="post-main"><div class="post-meta">${meta}</div>`
-                    + `<h3>${esc(e.title)}</h3>`
-                    + (excerpt ? `<p class="excerpt">${esc(excerpt)}</p>` : '')
-                    + `</div><span class="post-arrow"><i class="fa-solid fa-arrow-right"></i></span></a>`;
-            }));
-            el.innerHTML = cards.filter(Boolean).join('');
-            fixWritingLinks();
-            initReveals();
-        }
-
-        async function loadNow() {
-            try {
-                const res = await fetch('data/journal.md');
-                if (res.ok) {
-                    const text = await res.text();
-                    const months = [];
-                    let month = null, section = null;
-                    text.split('\n').forEach(raw => {
-                        const line = raw.trim();
-                        if (line.startsWith('# ')) {
-                            month = { name: line.slice(2).trim(), sections: {} };
-                            months.push(month);
-                            section = null;
-                        } else if (line.startsWith('## ')) {
-                            section = line.slice(3).trim();
-                            if (month) month.sections[section] ??= [];
-                        } else if (line.startsWith('- ') && month && section) {
-                            const m = line.match(/- \[(.*?)\]\((.*?)\)(?:\s*\|\s*(.*))?/);
-                            if (m) month.sections[section].push({
-                                title: m[1], url: m[2],
-                                fields: (m[3] || '').split('|').map(s => s.trim()).filter(Boolean)
-                            });
-                        }
-                    });
-
-                    const renderNow = (key, el) => {
-                        const html = months
-                            .filter(mo => (mo.sections[key] || []).length)
-                            .map(mo => `<div class="now-month">${esc(mo.name)}</div><ul class="now-list">` +
-                                mo.sections[key].map(it =>
-                                    `<li><a class="now-link" target="_blank" rel="noopener" href="${esc(it.url)}"><span class="t">${esc(it.title)}</span>${it.fields[0] ? `<span class="m">${esc(it.fields[0])}</span>` : ''}</a></li>`
-                                ).join('') + '</ul>').join('');
-                        if (html) el.innerHTML = html;
-                    };
-                    const reading = document.getElementById('nowReading');
-                    const listening = document.getElementById('nowListening');
-                    if (reading) renderNow('Reading', reading);
-                    if (listening) renderNow('Listening', listening);
-
-                    const writing = months.flatMap(mo =>
-                        (mo.sections['Writing'] || []).map(it => ({ ...it, month: mo.name })));
-                    await renderWriting(writing);
-                }
-            } catch { /* file:// / offline → keep static fallback markup */ }
-
-            setupNowScroll();
-            window.addEventListener('resize', setupNowScroll, { passive: true });
-            fixWritingLinks();
-        }
-        fixWritingLinks();
-        loadNow();
-
-        /* ---------- Navbar shadow on scroll ---------- */
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('tucked', window.scrollY > 20);
-        }, { passive: true });
-    </script>
+</section>
+<section id="writing"><h2>Writing</h2>
+<ol class="posts">
+<li><a href="essays/blender_freecad_mcp.html">
+<time datetime="2026-12-13">Dec 2026</time>
+<div><h3>MCP, beyond the browser.</h3><p>I built local connectors for Blender and FreeCAD. Then I spent a surprising amount of time on the lock slider of a Nokia C7.</p></div>
+<span aria-hidden="true">↗</span></a></li>
+<li><a href="essays/accelerating_ui_ux_with_playwright_and_chrome_mcp.html">
+<time datetime="2026-11-14">Nov 2026</time>
+<div><h3>What I keep after a browser debugging session</h3><p>A gray Save button, two MCP servers and the one assertion I want in git.</p></div>
+<span aria-hidden="true">↗</span></a></li>
+<li><a href="essays/distilling_session_data_into_figments.html">
+<time datetime="2026-08-02">Aug 2026</time>
+<div><h3>What I want a coding agent to remember</h3><p>A decision about an ESP32 touch controller, a 309-message conversation and a Python script called Figment.</p></div>
+<span aria-hidden="true">↗</span></a></li>
+<li><a href="essays/eval_driven_development_for_aoe2_copilot.html">
+<time datetime="2026-07-01">Jul 2026</time>
+<div><h3>Teaching a game coach when to shut up</h3><p>I built a voice coach for Age of Empires II. The most useful feature turned out to be replay.</p></div>
+<span aria-hidden="true">↗</span></a></li>
+<li><a href="essays/the_philosophy_of_the_permeable_mind.html">
+<time datetime="2026-06-01">Jun 2026</time>
+<div><h3>The permeable mind</h3><p>How do you tell whether people stopped using a feature or you stopped counting them?</p></div>
+<span aria-hidden="true">↗</span></a></li>
+</ol></section>
+<section id="now"><h2>From the journal</h2>
+<div class="shelves"><section><h3>Reading</h3><ul><li><a href="https://claude.com/blog/how-anthropic-enables-self-service-data-analytics-with-claude">Self Service Data Analytics</a><small>Blog</small></li><li><a href="https://github.com/apple/container">Apple Containers</a><small>Repo</small></li></ul></section><section><h3>Listening</h3><ul><li><a href="https://open.spotify.com/playlist/37i9dQZF1DX3wwp27Epwn5">Bollywood Workout</a><small>Spotify</small></li><li><a href="https://open.spotify.com/playlist/37i9dQZF1DX8xfQRRX1PDm">Bollywood Dance</a><small>Spotify</small></li></ul></section></div>
+<a class="more" href="journal.html">Full journal →</a></section></main>
+<footer id="contact">
+<div><a class="email" href="mailto:suraj.ug@gmail.com">suraj.ug@gmail.com</a>
+<nav aria-label="Elsewhere"><a href="https://github.com/surajgaud">GitHub</a><a href="https://www.linkedin.com/in/surajgaud/">LinkedIn</a><a href="https://www.twitter.com/surajgaud_">Twitter</a><a href="https://www.instagram.com/surajgaud/">Instagram</a><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="A surprise">♥</a></nav></div>
+<div class="colophon"><span>Suraj Gaud</span><span id="visits" hidden title="Approximate visits across this site, counted by Abacus"></span><a href="#top">Back to top ↑</a></div>
+</footer>
 </body>
-
 </html>

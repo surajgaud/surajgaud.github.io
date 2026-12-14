@@ -1,33 +1,31 @@
-# The Philosophy of the "Permeable Mind"
+# The permeable mind
 
-We must stop treating LLMs as isolated chatbots and start designing them as cognitive layers over our data. The goal is not to build a "tool," but to create a fluid membrane where information meets intelligence without friction.
+There’s a question I’d like to be able to ask about any chart at work.
 
-## I. The First Principle of Connection (MCP)
+*Did people actually stop using this feature, or did we stop counting them?*
 
-**"Standardize the Socket, Not the Bulb."**
+I know where I’d start looking. Open the query behind the chart. Find the event it counts. Check the last few changes to the client that emits it. Somewhere in there I’ll probably find a thread where somebody explained why we renamed the event in the first place.
 
-The Model Context Protocol (MCP) is not just an API; it is the universal language of capability.
+By the time I’ve put all of that into a chat window, I’ve done most of the work. This is what bothers me about calling a model a copilot. Who’s carrying whose bags here?
 
-**The Principle:** Intelligence should not be hard-coded to a specific reality. It should be able to "plug in" to any environment (database, Slack, file system) and immediately understand the physics of that world.
+## A small opening
 
-**The Vision:** Design your tools as Server-First. The LLM is transient; the data interface is permanent. Your solution should allow an LLM to wake up, read the MCP schema, and instantly know how to wield your tools without a single line of custom glue code.
+I use “permeable mind” to describe what I want instead. Some of what I know about a project lives in my head. A lot of it lives in a repository, a dashboard, or a conversation I half remember. I’d like to ask a question in one place and have the relevant bits come through.
 
-**Subtlety:** The user never sees the connection happening. They just see an AI that "knows" their environment.
+There are two separate engineering problems hiding in that sentence.
 
-## II. The First Principle of Context (RAG)
+The first is access. With MCP I can expose a tool that takes a chart ID and returns the query behind it. I can reuse that tool when I switch models. Somebody still has to write it, decide who gets to run it, and give the fields names that make sense outside the team that built the dashboard.
 
-**"Maximum Signal, Minimum Noise."**
+The second is deciding what’s worth bringing back. Say the graph drops on a Tuesday. A search for the current event name might turn up a beautifully written spec from Wednesday. I’d much rather see the diff from Monday that removed the old name.
 
-Retrieval-Augmented Generation is not about "searching"; it is about curating a focused reality.
+That’s the part of retrieval I find interesting. A date and a file path can do more for an answer than another ten pages of documentation.
 
-**The Principle:** An LLM's cognitive window is finite and precious. Flooding it with data is inefficient; starving it is fatal. RAG must act as the subconscious—filtering the noise of the universe down to the exact 5% of information required for the current thought.
+## Show me the join
 
-**The Vision:** Move from "Keyword Search" to "Semantic Resonance." The system should fetch not just what the user asked for, but the contextual web of what they need—dependencies, history, and tone—delivering it silently before the model even generates the first token.
+Suppose the assistant finds that diff. Can it tell me we’ve solved the mystery?
 
-## III. The Design Ethos: "The Silent Weaver"
+Only if it also checks what the chart does with the new name. Maybe the query already counts both. Maybe the change went out on one platform and the drop is on another. Maybe the release never shipped.
 
-The best LLM solution is one that disappears.
+I want the answer to come with a link to the query, a link to the change, and a short account of what’s still unknown. If the model can’t see the release history, it should say so.
 
-Don't build features; build flows. The AI should not ask "What database should I query?" It should observe the user's intent, silently negotiate with the MCP server to get the right tool, summon the RAG context to get the right memory, and deliver the answer.
-
-**Fluidity over Function:** The "visionary" aspect is the seamlessness. The transition from "I need information" to "I have the solution" should feel instantaneous and magical, hiding the heavy lifting of protocols and vectors beneath a calm, simple interface.
+I used to think the best version of this would be invisible. I’ve come around a little. I’m happy for the mechanics of opening six tabs to disappear. I still want to see how we got from a dip in a graph to a claim about the people using the product.
